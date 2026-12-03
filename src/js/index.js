@@ -1,46 +1,66 @@
 import Swiper from 'swiper'
+import { Pagination } from 'swiper/modules'
 import 'swiper/css/bundle'
 import '../scss/style.scss'
 
-let brandsSwiper = null
-const brandsContainer = document.querySelector('.brands__swiper')
+const MOBILE_QUERY = '(max-width: 767px)'
 
-function initBrandsSwiper() {
-  if (window.innerWidth < 768) {
-    if (!brandsSwiper && brandsContainer) {
-      brandsSwiper = new Swiper('.brands__swiper', {
-        direction: 'horizontal',
-        loop: false,
-        slidesPerView: 1,
-        spaceBetween: 15,
-        pagination: {
-          el: '.brands__pagination',
-          clickable: true
-        }
-      })
-    }
-  } else {
-    if (brandsSwiper) {
-      brandsSwiper.destroy(true, true)
-      brandsSwiper = null
+function createMobileSwiper(selector, options) {
+  const container = document.querySelector(selector)
+  let instance = null
 
-      if (brandsContainer) {
-        const wrapper = brandsContainer.querySelector('.swiper-wrapper')
-        if (wrapper) {
-          wrapper.removeAttribute('style')
-        }
-
-        const slides = brandsContainer.querySelectorAll('.swiper-slide')
-        slides.forEach((slide) => {
-          slide.removeAttribute('style')
+  function update() {
+    if (!container) return
+    if (window.matchMedia(MOBILE_QUERY).matches) {
+      if (!instance) {
+        instance = new Swiper(selector, {
+          modules: [Pagination],
+          direction: 'horizontal',
+          loop: false,
+          slidesPerView: 'auto',
+          slidesPerGroup: 1,
+          watchOverflow: false,
+          ...options
         })
+      } else {
+        instance.update()
       }
+    } else if (instance) {
+      instance.destroy(true, true)
+      instance = null
+      container.querySelector('.swiper-wrapper')?.removeAttribute('style')
+      container
+        .querySelectorAll('.swiper-slide')
+        .forEach((slide) => slide.removeAttribute('style'))
     }
   }
+  update()
+  window.addEventListener('resize', update)
+
+  return update
 }
 
-initBrandsSwiper()
-window.addEventListener('resize', initBrandsSwiper)
+const updateBrands = createMobileSwiper('.brands__swiper', {
+  spaceBetween: 15,
+  pagination: {
+    el: '.brands__pagination',
+    clickable: true
+  }
+})
+createMobileSwiper('.information-swiper', {
+  spaceBetween: 16,
+  pagination: {
+    el: '.information-pagination',
+    clickable: true
+  }
+})
+createMobileSwiper('.services-swiper', {
+  spaceBetween: 16,
+  pagination: {
+    el: '.services-pagination',
+    clickable: true
+  }
+})
 
 const brands = document.querySelector('.brands')
 const showButton = document.querySelector('.brands__button--start')
@@ -49,14 +69,12 @@ const hideButton = document.querySelector('.brands__button--end')
 if (showButton && hideButton) {
   showButton.addEventListener('click', function () {
     brands.classList.add('brands--expanded')
+    updateBrands()
   })
-  if (brandsSwiper) {
-    brandsSwiper.destroy(true, true)
-    brandsSwiper = null
-  }
+
   hideButton.addEventListener('click', function () {
     brands.classList.remove('brands--expanded')
-    initBrandsSwiper()
+    updateBrands()
   })
 }
 
@@ -68,69 +86,11 @@ if (showButton_tablet && hideButton_tablet) {
   showButton_tablet.addEventListener('click', function () {
     brands_tablet.classList.add('brands--expanded--tablet')
   })
-  if (brandsSwiper) {
-    brandsSwiper.destroy(true, true)
-    brandsSwiper = null
-  }
+
   hideButton_tablet.addEventListener('click', function () {
     brands_tablet.classList.remove('brands--expanded--tablet')
   })
 }
-initBrandsSwiper()
-
-document.addEventListener('DOMContentLoaded', function () {
-  const informationSwiper = new Swiper('.information-swiper', {
-    slidesPerView: 1,
-    spaceBetween: 16,
-    loop: false,
-    pagination: {
-      el: '.information-pagination',
-      clickable: true
-    }
-  })
-})
-
-let servicesSwiper = null
-const servicesContainer = document.querySelector('.services-swiper')
-
-function initServicesSwiper() {
-  if (window.innerWidth < 768) {
-    if (!servicesSwiper && servicesContainer) {
-      servicesSwiper = new Swiper('.services-swiper', {
-        direction: 'horizontal',
-        loop: false,
-        spaceBetween: 16,
-        slidesPerView: 1,
-        pagination: {
-          el: '.services-pagination',
-          clickable: true
-        },
-        debugger: true
-      })
-    }
-  } else {
-    if (servicesSwiper) {
-      servicesSwiper.destroy(true, true)
-      servicesSwiper = null
-
-      if (servicesContainer) {
-        const wrapper = servicesContainer.querySelector('.services-wrapper')
-        if (wrapper) {
-          wrapper.removeAttribute('style')
-        }
-
-        const slides = servicesContainer.querySelectorAll('.services-card')
-        slides.forEach((slide) => {
-          slide.removeAttribute('style')
-        })
-      }
-    }
-  }
-}
-
-initServicesSwiper()
-
-window.addEventListener('resize', initServicesSwiper)
 
 const article = document.querySelector('.page-end__article')
 const showBtn = document.querySelector('.page-end__button--show')
@@ -145,16 +105,39 @@ if (article && showBtn && hideBtn) {
   })
 }
 
-const burgerBtn = document.querySelector('.page-navigation__button--burger')
+const burgerBtns = document.querySelectorAll('.page-navigation__button--burger')
 const asideMenu = document.querySelector('.page-container')
 const overlay = document.querySelector('.overlay')
 
 function toggleMenu() {
-  asideMenu.classList.toggle('page-container--active')
-  overlay.classList.toggle('overlay--active')
+  if (asideMenu) asideMenu.classList.toggle('page-container--active')
+  if (overlay) overlay.classList.toggle('overlay--active')
 }
 
-if (burgerBtn && asideMenu && overlay) {
-  burgerBtn.addEventListener('click', toggleMenu)
+if (burgerBtns.length > 0) {
+  burgerBtns.forEach(function (btn) {
+    btn.addEventListener('click', toggleMenu)
+  })
+}
+if (overlay) {
   overlay.addEventListener('click', toggleMenu)
+}
+
+const infoSection = document.querySelector('.information')
+const infoShowBtn = document.querySelector('.brands__button--start--tabdesk')
+const infoHideBtn = document.querySelector('.brands__button--end--tabdesk')
+
+if (infoSection && infoShowBtn && infoHideBtn) {
+  infoShowBtn.addEventListener('click', function () {
+    infoSection.classList.add('information--expanded')
+    if (typeof updateInfo !== 'undefined' && updateInfo) {
+      updateInfo()
+    }
+  })
+  infoHideBtn.addEventListener('click', function () {
+    infoSection.classList.remove('information--expanded')
+    if (typeof updateInfo !== 'undefined' && updateInfo) {
+      updateInfo()
+    }
+  })
 }

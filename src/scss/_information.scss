@@ -1,0 +1,44 @@
+.information--tabdesk {
+  display: none !important;
+}
+
+.information {
+  background-color: #f8f8f8;
+}
+.information-card--tabdesk {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  width: 240px !important;
+  height: 160px !important;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(234, 234, 234, 1);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.information-card__hidden--tabdesk {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  width: 240px !important;
+  height: 160px !important;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(234, 234, 234, 1);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.information-card--desktop {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  width: 240px !important;
+  height: 160px !important;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(234, 234, 234, 1);
+  border-radius: 6px;
+  flex-shrink: 0;
+}

@@ -1,5 +1,6 @@
 .brands {
   border-top: 2px solid rgba(217, 255, 245, 1);
+  background-color: #f8f8f8;
 }
 .brands__button--start,
 .brands__button--end {
@@ -13,7 +14,7 @@
 }
 
 .main-header {
-  font-family: "TTLakes", sans-serif;
+  font-family: 'TTLakes', sans-serif;
   font-size: 16px;
   line-height: 24px;
   letter-spacing: -0.2px;
@@ -21,7 +22,9 @@
   font-weight: 400;
   margin-top: 16px;
   margin-left: 16px;
-  width: 288px;
+  width: auto;
+  height: 40px;
+  background-color: white;
 }
 
 .brands__button--start img,
@@ -56,9 +59,13 @@
 .hidden-brand--tablet {
   display: none;
 }
-.hidden-brand img {
-  width: 240px;
-  height: 72px;
+.brands__slide img,
+.hidden-brand img,
+.hidden-brand--tablet img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .brands__button--start {
@@ -66,4 +73,31 @@
 }
 .brands__button--end {
   display: none;
+}
+
+.brands__button--start--tabdesk,
+.brands__button--end--tabdesk {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.brands__button--start--tabdesk,
+.brands__button--end--tabdesk span {
+  font-family: 'TTLakes', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: rgba(27, 28, 33, 1);
+}
+
+.brands__button--start--tabdesk:hover,
+.brands__button--end--tabdesk:hover {
+  cursor: pointer;
+  filter: brightness(0.8);
 }
