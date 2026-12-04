@@ -58,8 +58,10 @@
   color: rgba(126, 126, 130, 1);
   font-weight: 400;
   margin-top: 16px;
-  margin-left: 16px;
+  margin-left: 24px;
   width: auto;
+  background-color: white;
+  height: 40px;
 }
 
 .information-swiper {
@@ -138,7 +140,7 @@
   color: rgba(126, 126, 130, 1);
   font-weight: 400;
   margin-top: 16px;
-  margin-left: 16px;
+  margin-left: 24px;
   width: auto;
 }
 
@@ -167,6 +169,7 @@
   width: 260px !important;
   min-height: 180px !important;
   flex-shrink: 0;
+  background-color: white;
 }
 
 .services-pagination {

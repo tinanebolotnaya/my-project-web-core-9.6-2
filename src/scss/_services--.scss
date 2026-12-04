@@ -1,3 +1,6 @@
+.services {
+  background-color: #f8f8f8;
+}
 .services-card__body {
   display: flex;
   flex-direction: column;
@@ -38,6 +41,10 @@
 
 .services-card__button:hover {
   filter: brightness(0.8);
+}
+
+.services--tabdesk {
+  display: none;
 }
 
 .prices-info {

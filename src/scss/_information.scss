@@ -4,6 +4,7 @@
 
 .information {
   background-color: #f8f8f8;
+  border-bottom: 2px solid rgba(217, 255, 245, 1);
 }
 .information-card--tabdesk {
   display: flex !important;
@@ -42,3 +43,7 @@
   border-radius: 6px;
   flex-shrink: 0;
 }
+
+.information--tabdesk__buttons {
+  display: none;
+} 
